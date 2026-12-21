@@ -5,7 +5,7 @@
 // Camera avoidance: baseline route → scan DeFlock cameras near it → re-route
 // with up to 40 cameras as `exclude_locations` (server caps ~50). Iterative.
 //
-// Self-hosted option: point CONFIG.valhallaUrl at Keaton's own Docker instance
+// Self-hosted option: point CONFIG.valhallaUrl at the owner's own Docker instance
 // (docs/valhalla-docker.md) for higher limits + no rate risk.
 
 import { CONFIG } from './config.js';
@@ -126,7 +126,7 @@ export async function valhallaPlanRoutes(from, to, cameraStore, { mode = 'modera
   // Camera pool around the corridor (DeFlock tiles + cached fallback) — built
   // for EVERY mode so every option's camera count comes from the same data the
   // map draws. (The old mode:'off' fast-path returned a hardcoded cameras: 0
-  // and the card claimed "fully clear" past a visible camera — Keaton field
+  // and the card claimed "fully clear" past a visible camera — the owner field
   // report 2026-09-26, Highland.)
   const buf = 0.012;
   const bbox = [
