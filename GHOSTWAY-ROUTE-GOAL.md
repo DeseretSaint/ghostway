@@ -3,7 +3,7 @@
 Started: 2026-08-26 ~16:40 MDT. Cron loop PAUSED for duration (router.js contention).
 
 ## Mission
-1. Route QUALITY: routes must feel sensible, not forced. Keaton's case: home (Pleasant
+1. Route QUALITY: routes must feel sensible, not forced. the owner's case: home (Pleasant
    Grove) → Costco — Google takes State Street (direct arterial); Ghostway forces a
    highway hop. Fix the cost model + option picker so the suggested route matches
    driver intuition, while keeping camera avoidance honest.
@@ -32,7 +32,7 @@ Started: 2026-08-26 ~16:40 MDT. Cron loop PAUSED for duration (router.js content
 - route-quality-audit.mjs on PG→Costco: Fastest = 10.0 km/10 min, 61% highway
   ("Veterans Memorial Highway" 6.0 km), 2 cams. Clearest = 10.1 km/14 min (+38% time),
   0 cams, weaves 38% local roads. NO Balanced option exists for this corridor.
-- PICKER BUG (the actual Keaton complaint): default mode = moderate;
+- PICKER BUG (the actual complaint): default mode = moderate;
   pickOptionForMode fallback order is [moderate, strict, off] → with no Balanced
   option, moderate users get CLEAREST — the most extreme route. Fix: [moderate, off, strict].
 - capFactor DEAD CODE: MODES.moderate declares capFactor 1.25, strict Infinity, but
