@@ -87,7 +87,7 @@ async function fetchBuf(url, timeoutMs = 300000) {
 // poison avoidance with false exposure. Each row keeps a roadRelevant flag;
 // the graph builder skips roadRelevant === false.
 //
-// STATUS IS NOT EVIDENCE (Keaton field report 2026-09-30): the scraped
+// STATUS IS NOT EVIDENCE (field report 2026-09-30): the scraped
 // dataset said "inPlanning" for F#006 State St @ E Main St WB — a plate
 // reader he has personally verified reads plates — and "Clearest" drove
 // straight through it. 83k rows say "inPlanning", 38k "decommissioned": the
@@ -285,7 +285,7 @@ async function main() {
   // 4) THE LOCAL CORPUS — the app's complete camera database. Every DeFlock
   //    point + every Flock research device, one gzipped file the app downloads
   //    once and then counts/displays from LOCAL data. No fetch can fail at the
-  //    moment of truth: the badge can never be blinder than the map. (Keaton
+  //    moment of truth: the badge can never be blinder than the map. (the owner
   //    field report 2026-09-27, third report: "still lying — unavailable while
   //    showing me routed past a camera it documents".)
   //    rows: [lon5, lat5, cls 'alpr'|'surv'|'device', road 0/1, name48]
