@@ -37,7 +37,7 @@ Shipped:
   Tap to switch; chosen route drawn teal, alternatives grey.
 - Inside the Wasatch box routing is 100% on-device (~100 ms) — destinations
   never leave the phone. Outside, graceful fallback to BRouter/OSRM.
-- Verified on Keaton's real corridor (Pleasant Grove → Costco Lehi):
+- Verified on the owner's real corridor (Pleasant Grove → Costco Lehi):
   Fastest = 8 min / 8.2 km / 1 camera · Clearest = 9 min / 8.5 km / **0 cameras**.
 - Tests: `scripts/engine-check.mjs` (engine unit), `scripts/engine-e2e.mjs`
   (full UI flow), updated `interact-check.mjs`. All pass.
@@ -230,7 +230,7 @@ Next (iteration 9):
 - C: waypoint drag on route preview (last C item).
 - A: extend graph coverage (Provo→SLC corridor already routes via Valhalla;
   expanding the prebuilt box would bring the 3-mode local engine to it).
-- B: corridor ETA vs REAL drives (record Keaton's actual drive times to
+- B: corridor ETA vs REAL drives (record the owner's actual drive times to
   replace the Valhalla-reference benchmark).
 
 ### Iteration 9 — Waypoint drag on route preview (Workstream C — final item)
@@ -255,7 +255,7 @@ Quality: Nav experience 9 (all C items complete).
 
 Next (iteration 10):
 - A: expand prebuilt graph coverage (SLC↔Provo corridor) to bring the local
-  3-mode engine to more of Keaton's real trips.
+  3-mode engine to more of the owner's real trips.
 - B: record real drive times on test corridors to validate ETAs against actual.
 - Camera layer score (6) is the lowest remaining — DeFlock data-quality pass.
 
@@ -280,7 +280,7 @@ Shipped:
 Quality: Routing engine stays 9 (coverage materially wider).
 
 Next (iteration 11):
-- B: real-drive ground truth (Keaton's actual PG→Costco time) to settle the
+- B: real-drive ground truth (the owner's actual PG→Costco time) to settle the
   two divergent corridors.
 - Camera layer (score 6): brand weighting audit + tap-details data polish.
 - Consider: CI job to rebuild the graph monthly from fresh Geofabrik data.
@@ -329,7 +329,7 @@ the mission was invisible. Shipped:
 Quality: Nav experience 9→9 (feature-complete; quality deepened).
 
 Next (iteration 13):
-- B: real-drive ground truth from Keaton's PG→Costco run (needs his time).
+- B: real-drive ground truth from the owner's PG→Costco run (needs his time).
 - Camera layer: report-a-camera flow (contribute back to DeFlock/OSM).
 - D: banner density option (compact mode for small screens).
 
@@ -358,7 +358,7 @@ Shipped:
   console errors.
 
 Next (iteration 14):
-- B: real-drive ground truth from Keaton's PG→Costco run (needs his time).
+- B: real-drive ground truth from the owner's PG→Costco run (needs his time).
 - D: banner density option (compact mode for small screens).
 - Camera layer: CI job to refresh camera snapshot monthly from DeFlock.
 
@@ -383,7 +383,7 @@ Shipped:
   app's own retry/backoff covers this).
 
 Next (iteration 15):
-- B: real-drive ground truth from Keaton's PG→Costco run (needs his time).
+- B: real-drive ground truth from the owner's PG→Costco run (needs his time).
 - D: banner density option (compact mode for small screens).
 - A: extend graph bbox south (Provo → Spanish Fork growth corridor).
 
@@ -404,7 +404,7 @@ last queued polish item:
   clean, no clutter either way. All 17 suites green, zero console errors.
 
 Next (iteration 16):
-- B: real-drive ground truth from Keaton's PG→Costco run (needs his time) —
+- B: real-drive ground truth from the owner's PG→Costco run (needs his time) —
   the only remaining ETA validation gap.
 - Camera layer: cluster the heatmap halo at mid-zoom (visual polish).
 - Docs: README for the public repo (mission, screenshots, self-host, data).
@@ -426,12 +426,12 @@ private-repo Tailscale workaround). Rewrote it to match the real app:
   code touched).
 
 Next (iteration 17):
-- B: real-drive ground truth from Keaton's PG→Costco run (needs his time) —
+- B: real-drive ground truth from the owner's PG→Costco run (needs his time) —
   still the only blocked item; everything else in the queue is done.
 - Camera layer: cluster the heatmap halo at mid-zoom (last visual item).
 
-### Iteration 17 — Field-test bug fixes (5 real-drive reports from Keaton)
-All five issues from Keaton's first real drive, fixed and verified:
+### Iteration 17 — Field-test bug fixes (5 real-drive reports from the owner)
+All five issues from the owner's first real drive, fixed and verified:
 1. **Route passed a camera it claimed to avoid** → root cause: graph builder
    sampled camera exposure at only 3 points per road edge; cameras near long
    segments were missed. Now samples every ~40 m along every edge. Graph
@@ -447,7 +447,7 @@ All five issues from Keaton's first real drive, fixed and verified:
    15+ states) → app loads it and seeds Valhalla `exclude_locations` with hard
    closures near the corridor. New `scripts/fetch-wzdx-national.mjs`,
    `scripts/national-traffic-check.mjs`, `wzdx-national-refresh.yml`.
-4. **README screenshots showed Keaton's neighborhood** → re-captured on a
+4. **README screenshots showed the owner's neighborhood** → re-captured on a
    generic SLC downtown↔airport corridor (vision-verified: generic, roads
    clean, no private-area feel).
 5. **Follow camera spun at stops** → root cause: GPS heading jitter at
@@ -459,12 +459,12 @@ All five issues from Keaton's first real drive, fixed and verified:
   screenshots vision-reviewed ✅, all core suites green ✅.
 
 Next (iteration 18):
-- B: real-drive ground truth from Keaton (needs his PG→Costco time).
+- B: real-drive ground truth from the owner (needs his PG→Costco time).
 - Camera layer: cluster the heatmap halo at mid-zoom.
 - Field-test follow-up: watch for the next drive report.
 
 ### Iteration 18 — Search location bias fix (field report #6)
-Keaton's screenshot: typing "Costco" returned Palm Desert/Bismarck/Tulsa/
+the owner's screenshot: typing "Costco" returned Palm Desert/Bismarck/Tulsa/
 New Berlin/Amagasaki. Root cause: Photon was queried WITHOUT lat/lon bias,
 so it returned the global top-6 by raw relevance, and the client-side
 distance sort could only reorder that wrong pool. Two fixes:
@@ -472,7 +472,7 @@ distance sort could only reorder that wrong pool. Two fixes:
    candidate pool (3× limit, min 15) before the distance sort.
 2. When GPS position isn't available yet, the map center is used as the bias
    point (previously `near` was null until the GPS button was tapped).
-Verified against the live Photon API from Keaton's location: unbiased query
+Verified against the live Photon API from the owner's location: unbiased query
 reproduced the exact garbage from his screenshot (Tulsa, Palm Desert, New
 Berlin, Bismarck, Coralville); biased query returns Lehi 6 km → Orem 12 km →
 Saratoga Springs 14 km → Sandy → Riverton. New E2E
@@ -481,12 +481,12 @@ Saratoga Springs 14 km → Sandy → Riverton. New E2E
 All suites green.
 
 Next (iteration 19):
-- B: real-drive ground truth from Keaton (needs his PG→Costco time).
+- B: real-drive ground truth from the owner (needs his PG→Costco time).
 - Camera layer: cluster the heatmap halo at mid-zoom.
 - Field-test follow-up: watch for the next drive report.
 
 ### Iteration 19 — Field-report fixes #2 (search commit, airport, waypoint, alerts)
-Four issues from Keaton's second field drive, all root-caused and fixed:
+Four issues from the owner's second field drive, all root-caused and fixed:
 1. **"Costco still doesn't show the nearest"** → iteration 18 fixed the
    suggestion *dropdown*, but the COMMIT path (`resolveInput` — typing Costco +
    Enter/Go) still searched with NO location bias → global top hit (Tulsa).
@@ -518,7 +518,7 @@ Four issues from Keaton's second field drive, all root-caused and fixed:
   accepts either Valhalla or a graceful legacy route.
 
 Next (iteration 20):
-- B: real-drive ground truth from Keaton (needs his PG→Costco time).
+- B: real-drive ground truth from the owner (needs his PG→Costco time).
 - Camera layer: cluster the heatmap halo at mid-zoom.
 - Field-test follow-up: watch for the next drive report.
 
