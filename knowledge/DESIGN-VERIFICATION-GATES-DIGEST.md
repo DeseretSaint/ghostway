@@ -43,7 +43,7 @@ summary-level; do not invent the missing detail.**
 ## 1.7 Honest read of the baseline
 
 Strong: conformance (WCAG 2.2 AA), state completeness, platform quirks, interaction-pattern library,
-rejection lists, anti-slop tells. Weak — and this is the actual gap Keaton is pointing at: **positive
+rejection lists, anti-slop tells. Weak — and this is the actual gap the owner is pointing at: **positive
 authorship.** No craft-density budget (how many type sizes/rhythms per viewport), no method for *choosing* a
 typeface, no content/voice density target, no page-rhythm rule (prose:card:media ratio), no way to *invent* a
 signature move, no art direction for imagery beyond "real screenshot > stock", and no second-pass taste tier.
