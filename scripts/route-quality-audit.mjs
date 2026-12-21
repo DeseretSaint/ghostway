@@ -17,7 +17,7 @@ globalThis.fetch = async (url) => {
 const g = await loadGraph();
 
 const corridors = [
-  { name: 'PG → Costco Lehi (Keaton case)', from: [-111.759, 40.364], to: [-111.834, 40.394] },
+  { name: 'PG → Costco Lehi (owner case)', from: [-111.759, 40.364], to: [-111.834, 40.394] },
   { name: 'PG → Provo BYU', from: [-111.759, 40.364], to: [-111.6553, 40.2523] },
   { name: 'Lehi → SLC Downtown', from: [-111.8508, 40.3852], to: [-111.891, 40.7608] },
   { name: 'AF → Park City', from: [-111.7965, 40.3769], to: [-111.498, 40.6461] },
