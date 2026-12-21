@@ -2,7 +2,7 @@
 // Option text (opt-meta with badges) must NOT spill out of the route-option
 // buttons at 320-430 px widths: no horizontal overflow on .route-opt /
 // .route-opt-mod, and the panel must not grow horizontally. Drives a real
-// PG→Costco route (Keaton's repro corridor) through the REAL UI path.
+// PG→Costco route (the owner's repro corridor) through the REAL UI path.
 //
 // Round 27 rewrite (2026-10-20): the old script navigated the SAME page three
 // times with deviceScaleFactor 2 and a coordinate click on #goBtn. On the
