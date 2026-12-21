@@ -11,7 +11,7 @@ Exposed edges touching the **origin or destination node are exempt** ("first/las
 In the live on-device screenshot `docs/bug-reports/20261020-live-top.png`, the Clearest route still shows
 **"Passes 1 camera"** and a bright red camera dot sits ON the route line near the route's end
 (dot ~ (714,707) vs endpoint ~ (772,660)) — consistent with the destination-side exemption letting the
-final approach edge pass the camera. Keaton's Home Depot report ("red dot near the beginning") matches the
+final approach edge pass the camera. the owner's Home Depot report ("red dot near the beginning") matches the
 origin-side exemption. Either side, the exemption lets a high-exposure edge be used when a clear alternate
 (2–3 min detour) exists.
 
