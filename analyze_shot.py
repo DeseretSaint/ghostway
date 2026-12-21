@@ -2,7 +2,7 @@ from PIL import Image
 import os
 
 # Open the screenshot
-path = '/Users/brdpest/projects/ghostway/ux-shots/mobile-390-optcompact-routecard.png'
+path = '~/projects/ghostway/ux-shots/mobile-390-optcompact-routecard.png'
 img = Image.open(path)
 print(f'Image size: {img.size}')
 print(f'Image mode: {img.mode}')
@@ -51,5 +51,5 @@ print(f'Bottom region avg color: {avg_color(bottom_region)}')
 gray = img.convert('L')
 # Save a cropped version of just the route card area for inspection
 route_card_crop = img.crop((0, h//2, w, h))
-route_card_crop.save('/Users/brdpest/projects/ghostway/ux-shots/route-card-crop.png')
+route_card_crop.save('~/projects/ghostway/ux-shots/route-card-crop.png')
 print('\nSaved route card crop to route-card-crop.png')
