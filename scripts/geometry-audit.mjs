@@ -19,7 +19,7 @@ globalThis.fetch = async () => {
 };
 
 const corridors = [
-  { name: 'PG → Costco Lehi (Keaton case)', from: [-111.759, 40.364], to: [-111.834, 40.394] },
+  { name: 'PG → Costco Lehi (owner case)', from: [-111.759, 40.364], to: [-111.834, 40.394] },
   { name: 'Lehi → SLC Downtown (I-15 heavy)', from: [-111.8508, 40.3852], to: [-111.891, 40.7608] },
   { name: 'AF → Park City (canyon curves)', from: [-111.7965, 40.3769], to: [-111.498, 40.6461] },
   { name: 'Orem → SLC Airport (long mixed)', from: [-111.6946, 40.2969], to: [-111.9778, 40.7884] },
