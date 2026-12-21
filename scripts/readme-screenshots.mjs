@@ -3,7 +3,7 @@
 //
 // Why this exists: the README shipped 2026-09-25 screenshots taken BEFORE the
 // routing fixes (mode chips with independent camera counts, per-mode camera
-// truth, camera-aware reroute). Keaton 2026-10-21: "it uses old screenshots
+// truth, camera-aware reroute). the owner 2026-10-21: "it uses old screenshots
 // before routing got fixed."
 //
 // Harness standard matches engine-e2e.mjs: hermetic vite preview (poll-until-up),
