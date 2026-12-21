@@ -14,7 +14,7 @@ Valhalla is MIT-licensed.
 
 ## Requirements
 
-- Docker (not currently installed on Keaton's Mac)
+- Docker (not currently installed on the owner's Mac)
 - Disk: ~2 GB for the Utah extract, ~40 GB for full North America.
   (Check `df -h /` first — the build host had only ~2.3 GB free at evaluation
   time, which is why this stays optional.)
