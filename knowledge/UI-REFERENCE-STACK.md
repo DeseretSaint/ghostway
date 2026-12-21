@@ -1,6 +1,6 @@
 # Open-Source UI Reference Stack (2026-09-12)
 
-Research loop triggered by Keaton: "run a research loop to find open source options" — open-source /
+Research loop triggered by the owner: "run a research loop to find open source options" — open-source /
 self-hostable / free replacements for the paid app-inspiration libraries (Mobbin, Gummble, Pageflows,
 Refero, ScreensDesign, Appshots).
 
