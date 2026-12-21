@@ -1,4 +1,4 @@
-// The badge counts what the map admits (Keaton field report 2026-09-27: "it
+// The badge counts what the map admits (field report 2026-09-27: "it
 // claims camera data unavailable despite routing past a camera the map itself
 // admits is there"). Regression: with Overpass DEAD (it rate-limits constantly),
 // the camera pool must still fill from the DeFlock tiles (the map's own source)
