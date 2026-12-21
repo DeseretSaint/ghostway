@@ -3,7 +3,7 @@ import { VectorTile } from '@mapbox/vector-tile';
 import { CONFIG } from './config.js';
 
 // The map draws cameras from DeFlock's live vector tiles. The badge must count
-// the EXACT same source — "the map itself admits the camera is there" (Keaton
+// the EXACT same source — "the map itself admits the camera is there" (the owner
 // field report 2026-09-26/27). Overpass (OSM) is a narrower, flakier mirror of
 // the same data; the bundled snapshot is narrower still. This module reads the
 // tiles directly so the counter can never be blinder than the map.
