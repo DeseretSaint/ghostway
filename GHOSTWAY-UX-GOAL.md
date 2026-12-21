@@ -1,8 +1,8 @@
-# Ghostway UX/UI Polish — Goal Loop (Keaton-directed, Hermes-run)
+# Ghostway UX/UI Polish — Goal Loop (owner-directed, Hermes-run)
 
 Standing goal: take Ghostway's interface from functional to **polished and professional** —
 Google/Apple-Maps-grade UX — while the parallel self-improvement cron keeps advancing features.
-This loop owns ONLY the UX/UI surface. Created 2026-08-26 by Keaton's direct request.
+This loop owns ONLY the UX/UI surface. Created 2026-08-26 by the owner's direct request.
 
 ## Mission
 Every screen must feel intentional: consistent tokens, WCAG AA contrast, ≥44px touch targets,
