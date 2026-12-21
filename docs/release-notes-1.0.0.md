@@ -1,6 +1,6 @@
 # Ghostway 1.0.0 release notes (draft for review)
 
-Status: draft. Not published. Publish is gated on Keaton's token (G-60); this
+Status: draft. Not published. Publish is gated on the owner's token (G-60); this
 file is the text to paste into the GitHub release when the gate opens. Tag
 candidate: `v1.0.0` on the commit that ships this file (do not tag before the
 gate).
