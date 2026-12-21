@@ -1,4 +1,4 @@
-// Layers chip gate (Keaton field report 2026-10-21).
+// Layers chip gate (field report 2026-10-21).
 //
 // The #layersBtn chip is a DISCLOSURE toggle for #layersSheet, so:
 //   - aria-expanded and the visual pressed state (.on) must track the SHEET,
@@ -132,7 +132,7 @@ async function readState(page) {
   });
 }
 
-// Boot the app with explicit layer prefs. `pref.flock: '1'` reproduces Keaton's
+// Boot the app with explicit layer prefs. `pref.flock: '1'` reproduces the owner's
 // live state (the Flock layer is on by default), which is exactly where the old
 // chip lit up at boot and the lit glyph vanished into the accent fill.
 async function openPage(width, pref = {}) {
@@ -242,7 +242,7 @@ for (const width of WIDTHS) {
   await page.close();
 }
 
-// --- Keaton's live state: Flock layer ON at boot, sheet closed ---------------
+// --- the owner's live state: Flock layer ON at boot, sheet closed ---------------
 // The old code lit the chip here (layer-state keyed) and, once the sheet opened,
 // painted the glyph teal on teal. Both must be clean now.
 {
