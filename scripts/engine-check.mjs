@@ -1,4 +1,4 @@
-// Engine test: route Pleasant Grove → Costco Lehi (Keaton's real corridor)
+// Engine test: route Pleasant Grove → Costco Lehi (the owner's real corridor)
 // on the prebuilt Wasatch graph and verify the three cost modes behave:
 //   - fastest  = minimum time
 //   - clearest = fewer camera clusters than fastest (the whole point)
