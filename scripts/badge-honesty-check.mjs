@@ -1,4 +1,4 @@
-// Camera-badge honesty (Keaton field report 2026-09-26): the route card must
+// Camera-badge honesty (field report 2026-09-26): the route card must
 // never claim "fully clear" past a visible camera. The old Valhalla mode:'off'
 // fast-path hardcoded `cameras: 0, camerasKnown: false` and the badge ignored
 // the flag — the card lied while the map showed an ALPR dot on the route.
