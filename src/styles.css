@@ -1423,7 +1423,7 @@ details summary {
 #layersBtn { top: calc(max(70px, env(safe-area-inset-top) + 64px) + 156px); }
 /* The Layers glyph is an SVG whose strokes are currentColor. On the accent
    fill the strokes must go dark; setting them to the accent colour made the
-   icon merge into its own background and read as a solid block (Keaton field
+   icon merge into its own background and read as a solid block (the owner field
    report 2026-10-21). */
 #layersBtn.on { color: #0b0f17; }
 #navBanner:not([hidden]) ~ #layersBtn { top: calc(max(64px, env(safe-area-inset-top) + 58px) + 408px); }
