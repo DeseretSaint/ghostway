@@ -296,7 +296,7 @@ export function expandSearch(app) {
 
 // The badge speaks only what the data supports (tri-state): data missing →
 // hedge, zero → clear-of-KNOWN, n → counted. A hardcoded 0 here once claimed
-// "fully clear" past a visible camera (Keaton field report 2026-09-26).
+// "fully clear" past a visible camera (field report 2026-09-26).
 export function badgeHtml(sel) {
   const shield = icon('shield', { size: 15 });
   if (sel && sel.camerasKnown === false) return `${shield} Camera data unavailable: route unverified`;
@@ -342,7 +342,7 @@ function renderEngineCard(app, card, result) {
   // measured exposed tail beyond the served end. `destOffsetM` is NOT the
   // trigger: every geocoded pin snaps to a node some tens of metres away
   // (Costco Lehi snaps 81 m), which would put this callout on destinations the
-  // route actually reaches (Keaton acceptance #3: no false trigger).
+  // route actually reaches (the owner acceptance #3: no false trigger).
   const walledM = sel.mode === 'strict' && sel.walled === true ? Math.round(sel.clearToM || 0) : 0;
   const showCallout = walledM > 0 && app.state.parkCalloutFor !== (sel.servedTo || []).join(',');
   const walkMin = Math.max(1, Math.round(walledM / 80));
@@ -359,7 +359,7 @@ function renderEngineCard(app, card, result) {
       </div>`
     : '';
 
-  // Detour honesty (Keaton directive 2026-10-21): when the only clear line is a
+  // Detour honesty (owner directive 2026-10-21): when the only clear line is a
   // long way round, the card says what it costs instead of presenting a 2.6x
   // loop as a plain win. Compared against Fastest for the same trip.
   const fastOpt = options.find((o) => o.mode === 'off');
