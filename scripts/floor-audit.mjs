@@ -90,7 +90,7 @@ function minDistAlpr(lon, lat) {
 // 100×(1−H/255) m from every ALPR cam, minus the sample-spacing tolerance
 // (the builder samples exposure ≤40 m apart — 5.9 m of slack, same as the
 // original 160→31.4 m derivation). Derived, never hardcoded: the audit and
-// the floor must share one number (Keaton field report 2026-09-30).
+// the floor must share one number (field report 2026-09-30).
 import { HARD_CAM_EXPOSURE } from '../src/router.js';
 const FLOOR = 100 * (1 - HARD_CAM_EXPOSURE / 255) - 5.9;
 let camPos = 0, audited = 0, forbidden = 0;
