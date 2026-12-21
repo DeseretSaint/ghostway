@@ -7,10 +7,10 @@ priority block). Implementation is a follow-up run; this doc is the spec.
 
 - 100% open source, no API keys at runtime, no telemetry.
 - Ghostway is a PWA (Vite + vanilla JS + MapLibre, custom Wasatch graph engine).
-- Keaton's head unit: Android Auto confirmed working with SIDELOADED APKs —
+- the owner's head unit: Android Auto confirmed working with SIDELOADED APKs —
   AA developer mode ("Unknown sources", enabled by tapping the AA version ~10x
   in About) runs non-Play-Store apps that declare AA head-unit support
-  (Keaton verified himself with NewPipe). This removes the Play Store blocker.
+  (verified directly with NewPipe). This removes the Play Store blocker.
 
 ## Android Auto — RECOMMENDED, do this first
 
@@ -31,7 +31,7 @@ for search & route options. Requirements:
   "Unknown sources" enabled in AA developer settings — the same toggle that
   makes sideloaded APKs work.
 
-### The two approaches Keaton asked about
+### The two approaches the owner asked about
 1. **car-app-library (NavTemplate)** — the real path for turn-by-turn nav.
    You supply route steps/ETA; AA draws the native head-unit UI. This is what
    every AA nav app uses. RECOMMENDED.
@@ -86,7 +86,7 @@ already exists in JS. Polish (camera alerts as AA notifications, voice) after.
 
 1. **Now:** Capacitor + androidx.car.app NavTemplate Android app, sideloaded
    via AA developer-mode Unknown sources. Fully open source, no keys, no store
-   review, works on Keaton's head unit today.
+   review, works on the owner's head unit today.
 2. **Later:** CarPlay via entitlement application + native Swift scene, reusing
    the WebView-bridge pattern from (1).
 3. Keep the PWA as the canonical app; both car surfaces are thin templated
@@ -100,4 +100,4 @@ already exists in JS. Polish (camera alerts as AA notifications, voice) after.
 - telusdigital/willowtree AA case studies (step-count cap, dev-settings gotchas)
 - grokipedia CarPlay Maps App Approval + kanopylabs CarPlay guide 2026
   (entitlement process, category restrictions, CPTemplate architecture)
-- Keaton field verification: AA Unknown sources runs sideloaded APKs (NewPipe).
+- field verification: AA Unknown sources runs sideloaded APKs (NewPipe).
