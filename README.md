@@ -1,5 +1,8 @@
 # Ghostway
 
+
+> **Work in progress.** This is an early build, not a finished product — routing works end to end and the rest is still being shaped.
+
 **Navigate beyond surveillance.**
 
 Ghostway is a free, open-source turn-by-turn navigation web app that — by
