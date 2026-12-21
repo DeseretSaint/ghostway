@@ -122,7 +122,7 @@ I did not run npm run build, screenshot, or contrast scripts. This lane delivers
 
 ## 6. Live device visual defect deltas, 20261020 bug report shot
 
-Vision pass: I loaded docs/bug-reports/20261020-main.png with vision_analyze before writing this section. The pass confirmed defect 1, a dead zone between the top left hamburger and the info button about 2 to 3 button heights tall, roughly 150 to 200px of empty space against tight spacing inside the stack below. It confirmed defect 2, a dark rounded square top right holding only a small centered teal dot with no icon, text, or label, next to the crosshair button. The same pass noted other items in the shot: repeated Where to text in the bottom panel, the mi text chip breaking icon uniformity in the left stack, the diamond mark floating without a container, a map street label partly covered by the top left buttons, heavy glow on the red map dots, and loose empty space inside the bottom panel. Only the two Keaton reported defects are spec'd below. The rest are logged at the end of this section for triage, not spec'd here.
+Vision pass: I loaded docs/bug-reports/20261020-main.png with vision_analyze before writing this section. The pass confirmed defect 1, a dead zone between the top left hamburger and the info button about 2 to 3 button heights tall, roughly 150 to 200px of empty space against tight spacing inside the stack below. It confirmed defect 2, a dark rounded square top right holding only a small centered teal dot with no icon, text, or label, next to the crosshair button. The same pass noted other items in the shot: repeated Where to text in the bottom panel, the mi text chip breaking icon uniformity in the left stack, the diamond mark floating without a container, a map street label partly covered by the top left buttons, heavy glow on the red map dots, and loose empty space inside the bottom panel. Only the two the owner reported defects are spec'd below. The rest are logged at the end of this section for triage, not spec'd here.
 
 Design laws on both items: Zen first, message shown never explained, one focal hierarchy per frame.
 
@@ -150,7 +150,7 @@ Rationale: Playbook Q229 L1158 map overlay controls at 44px with 8px spacing, pa
 
 Decision: keep it and give it a readable purpose. Remove is rejected.
 
-Root element: button#safety-pill.safety-pill at index.html L36-38 with span.dot styled at src/styles.css L239-244 and span.label beside it. Behavior in src/main.js: click cycles Strict to Balanced to Fastest, persists gw-mode, and applyModeUI rewrites the label per mode. Collapse rule at src/styles.css L911-921 hides .safety-pill .label at max-width 420px, which is exactly Keaton's phone width, leaving the 8px dot centered alone in the pill. The function exists but the visible message is a dot with no name, so it reads as a dead indicator.
+Root element: button#safety-pill.safety-pill at index.html L36-38 with span.dot styled at src/styles.css L239-244 and span.label beside it. Behavior in src/main.js: click cycles Strict to Balanced to Fastest, persists gw-mode, and applyModeUI rewrites the label per mode. Collapse rule at src/styles.css L911-921 hides .safety-pill .label at max-width 420px, which is exactly the owner's phone width, leaving the 8px dot centered alone in the pill. The function exists but the visible message is a dot with no name, so it reads as a dead indicator.
 
 Change, implementation ready:
 
