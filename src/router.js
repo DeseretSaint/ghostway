@@ -448,7 +448,7 @@ export function nearestNodeInComponent(lon, lat, targetComp) {
 // reader — the same radius the honest corridor count uses to say "passes a
 // camera", so counting and avoidance share one definition of clear. (Was 160
 // ≈ 37 m: the State St camera at the far side of a wide arterial still reads
-// your plate at 50-70 m and slipped past it — Keaton field report 2026-09-30.
+// your plate at 50-70 m and slipped past it — field report 2026-09-30.
 // "Clear means clear": Clearest bends over backwards.)
 export const HARD_CAM_EXPOSURE = 64;
 // Generalized cost (engine-rebuild plan step 1): drivers do NOT minimize
@@ -555,7 +555,7 @@ export function astar(g, startNode, endNode, mode, edgeFactor, edgeDelay, { soft
   gScore[startNode] = 0;
   heap.push(h(startNode), startNode);
 
-  // Endpoint exemption, narrowed (Keaton field report 2026-10-20): exempting
+  // Endpoint exemption, narrowed (field report 2026-10-20): exempting
   // EVERY road that touches the origin let a strict route start down the one
   // street with a Flock on it even when a clear street left the same corner.
   // Only exempt an endpoint road when the endpoint is genuinely boxed — i.e.
@@ -933,7 +933,7 @@ function minCameraM(coords, cams) {
   return min;
 }
 
-// G-71 endpoint rule (Keaton field report 2026-10-20, Home Depot American
+// G-71 endpoint rule (field report 2026-10-20, Home Depot American
 // Fork): a clear claim is about the WHOLE served line, the final approach
 // included. astar()'s endpoint exemption is honest for a genuinely boxed
 // destination — you have to arrive somehow — but that exemption is exactly how
@@ -1225,7 +1225,7 @@ export async function planRoutes(from, to, { prefer = 'moderate', traffic = null
   // required fewer cameras, which hid surface-street alternatives whenever
   // camera counts tied (the "only Fastest shows" complaint).
   //
-  // Avoid-highways control fully RETIRED (Keaton directive, addendum 3):
+  // Avoid-highways control fully RETIRED (owner directive, addendum 3):
   // the generalized-cost model already decides when surface arterials beat a
   // marginal time saving, so the user-facing toggle and the no_highways
   // option/hwPenalty search path are gone. Highway tradeoff = engine's job.
@@ -1412,7 +1412,7 @@ export async function planRoutes(from, to, { prefer = 'moderate', traffic = null
     }
   }
 
-  // ---- Post-route camera-corridor count (Keaton field report 2026-09-06) ----
+  // ---- Post-route camera-corridor count (field report 2026-09-06) ----
   // Edge-byte exposure only covers roads that RUN past a camera. A route that
   // CROSSES the camera's street passes 60-90 m away at the intersection while
   // every edge it uses carries byte 0 — edge thresholds cannot see it, and the
@@ -1450,7 +1450,7 @@ export async function planRoutes(from, to, { prefer = 'moderate', traffic = null
         // (which are safe but the driver still wants to SEE on the badge).
         // Directional awareness was removed: it hid perpendicular crossings
         // from the count, making the badge lie "0 cam / fully clear" while
-        // the route line visibly crossed a camera icon. (Keaton field
+        // the route line visibly crossed a camera icon. (the owner field
         // report 2026-09-08: State St camera, strict route.)
         near.push(c);
       }
@@ -1463,7 +1463,7 @@ export async function planRoutes(from, to, { prefer = 'moderate', traffic = null
     }
   }
 
-  // ---- Strict camera-avoidance re-route (Keaton field report 2026-09-06) ----
+  // ---- Strict camera-avoidance re-route (field report 2026-09-06) ----
   // When strict still passes corridor cameras after the hard-floor probe,
   // re-run A* with those cameras baked into the exposure field as a GRADIENT
   // (high cost, not forbidden). A* routes AROUND them — cutting through
