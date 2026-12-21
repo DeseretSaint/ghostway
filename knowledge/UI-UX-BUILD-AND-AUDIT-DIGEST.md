@@ -586,9 +586,9 @@ Verified 8/8 (2nd-source ×6 + mechanical scratch test). Distilled into uiux-one
 - [ ] N≥3 independent passes (fresh sessions, no shared context) → UNION findings,
       MEAN severity; evaluators don't see each other's findings until done.
 - [ ] Severity 0–4 (freq × impact × persistence); several 4s = don't ship; sort 4s+3s first.
-- [ ] Trust LLM findings; LLM severity = proposal needing Keaton sign-off (56% exact).
-- [ ] Violation ≠ bug; heuristics ≠ user research — Keaton field tests are the user check.
-- [ ] Output = retrofit table (issue + heuristic + severity + fix); queue to Needs Keaton.
+- [ ] Trust LLM findings; LLM severity = proposal needing owner sign-off (56% exact).
+- [ ] Violation ≠ bug; heuristics ≠ user research — field tests are the user check.
+- [ ] Output = retrofit table (issue + heuristic + severity + fix); queue to Needs owner.
 
 ## Anti-slop design tells
 
