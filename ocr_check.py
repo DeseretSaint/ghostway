@@ -2,7 +2,7 @@ from PIL import Image
 import os
 
 # Open the image
-img = Image.open('/Users/brdpest/projects/ghostway/ux-shots/mobile-390-routecard.png')
+img = Image.open('~/projects/ghostway/ux-shots/mobile-390-routecard.png')
 print(f'Image size: {img.size}')
 print(f'Image mode: {img.mode}')
 
