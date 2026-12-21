@@ -41,7 +41,7 @@ export function escHtml(s) {
 // Distance units preference (Maps parity): 'mi' (default, imperial) or 'km'
 // (metric). Persisted in localStorage. The whole app reads through
 // fmtDistance/fmtNavDistance so flipping the pref re-skins every distance.
-// Default is imperial (mph/mi) for US users (Keaton's preference).
+// Default is imperial (mph/mi) for US users (the owner's preference).
 export function getUnits() {
   try { const v = localStorage.getItem('gw-units'); return v === 'km' ? 'km' : 'mi'; } catch { return 'mi'; }
 }
