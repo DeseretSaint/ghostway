@@ -86,7 +86,7 @@ async function resolveInput(query, near) {
   return places[0];
 }
 
-const PG = [-111.759, 40.364]; // Keaton's Pleasant Grove
+const PG = [-111.759, 40.364]; // the owner's Pleasant Grove
 
 // (a) Costco commit → must be Lehi, not Tulsa/Palm Desert.
 const costco = await resolveInput('Costco', PG);
