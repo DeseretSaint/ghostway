@@ -1,4 +1,4 @@
-// THE State Street corridor regression (Keaton field report 2026-09-30):
+// THE State Street corridor regression (field report 2026-09-30):
 // "The same route to Home Depot routes me directly past the camera on State
 // Street when I could easily cut through the back of the neighborhood before
 // turning onto State Street to avoid it — and it would be just as fast."
