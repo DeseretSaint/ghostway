@@ -81,7 +81,7 @@ const nodeCount = ni;
 // ---- 3. Camera spatial grid (~180m cells, 1-cell halo) ----
 const CELL = 0.002;
 const camGrid = new Map();
-// Duplicate records collapse (Keaton audit 2026-10-20): the research snapshot
+// Duplicate records collapse (owner audit 2026-10-20): the research snapshot
 // lists many physical cameras twice at the SAME coordinate under different
 // type tags (e.g. "picard" + "falcon" at -111.821206,40.385683; 37,066 such
 // coordinate groups nationally, 67 in Utah County). Summing both doubled the
