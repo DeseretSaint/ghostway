@@ -1,4 +1,4 @@
-// Randomized camera-avoidance audit (queue item 2, Keaton 2026-08-27).
+// Randomized camera-avoidance audit (queue item 2, the owner 2026-08-27).
 // Generalizes the fixed 5-corridor audit: samples N random origin/destination
 // pairs from POPULATED graph nodes (uniform + dense-camera-area biased),
 // routes each, and asserts:
