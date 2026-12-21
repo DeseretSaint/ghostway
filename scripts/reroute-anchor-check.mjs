@@ -1,4 +1,4 @@
-// G-71 reroute case (Keaton field report 2026-10-20): the driver is sitting
+// G-71 reroute case (field report 2026-10-20): the driver is sitting
 // beside F#006 State St @ E Main St WB and the app reroutes mid-drive. The old
 // behaviour re-served a "Clearest" line whose START ran back past F006 (~13 m)
 // because astar() exempts the origin node — that exemption is honest for a
