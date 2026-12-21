@@ -6,7 +6,7 @@
 // Safety floor: Flock/ALPR plates are read at ~10-23 m (30-75 ft) at speed.
 // The SHIPPED floor is stricter than the read range: src/router.js
 // HARD_CAM_EXPOSURE = 64 forbids strict-mode edges within ~75 m of a plate
-// reader ("Clear means clear", Keaton field report 2026-09-30). This audit
+// reader ("Clear means clear", field report 2026-09-30). This audit
 // holds that promise, not the weaker read-range one: STRICT ("Clearest") must
 // keep >= 75 m over the WHOLE served polyline. No endpoint tolerance — the
 // final approach into a walled lot is where the reader sits (2026-10-20).
@@ -66,7 +66,7 @@ function minDistToCamera(lon, lat) {
 // minimum (first/last 250 m excluded). G-71: the pass criterion is the FULL
 // measure — the final approach into a walled lot is where the reader sits, so
 // exempting it is how the Home Depot route passed this audit while a dot sat
-// on the served line (Keaton, 2026-10-20).
+// on the served line (the owner, 2026-10-20).
 function auditRoute(coords, endTol = 250) {
   let minMid = Infinity, minAll = Infinity, minMidAt = null, minAllAt = null;
   let acc = 0, total = 0;
@@ -100,7 +100,7 @@ function auditRoute(coords, endTol = 250) {
   return { minMid, minAll, minMidAt, minAllAt, total };
 }
 
-// Named regression cases. Each ID is a route Keaton reported (or a corridor a
+// Named regression cases. Each ID is a route the owner reported (or a corridor a
 // field report was measured on); the ID is stable so a failure names the
 // report it breaks. `expect` is the contract, not a snapshot:
 //   'clear'       — strict MUST serve a route clear of the floor mid-route.
@@ -111,12 +111,12 @@ function auditRoute(coords, endTol = 250) {
 const corridors = [
   {
     id: 'K1', name: 'PG → Costco Lehi', expect: 'clear',
-    why: 'Keaton report #1 (2026-08): Clearest forced a highway hop and still passed a plate reader on State St',
+    why: 'field report #1 (2026-08): Clearest forced a highway hop and still passed a plate reader on State St',
     from: [-111.759, 40.364], to: [-111.834, 40.394],
   },
   {
     id: 'K2', name: 'PG → BYU Provo', expect: 'best-effort',
-    why: 'Keaton report #2: destination gate is camera-walled (tail 118 m) — must serve gate-snap honest best-effort, never a silent pass',
+    why: 'field report #2: destination gate is camera-walled (tail 118 m) — must serve gate-snap honest best-effort, never a silent pass',
     from: [-111.759, 40.364], to: [-111.6553, 40.2523],
   },
   {
@@ -131,18 +131,18 @@ const corridors = [
   },
   {
     id: 'homedepot-flock', name: 'PG → Home Depot American Fork', expect: 'clear',
-    why: 'Keaton report 2026-10-20: live route to Home Depot American Fork hugged a Flock plate reader; destination lot is camera-walled, so Clearest must gate-snap and stay clear mid-route',
+    why: 'field report 2026-10-20: live route to Home Depot American Fork hugged a Flock plate reader; destination lot is camera-walled, so Clearest must gate-snap and stay clear mid-route',
     from: [-111.759, 40.364], to: [-111.8229, 40.3842],
     dest: 'Home Depot #4417, 885 W Grassland Dr, American Fork UT',
   },
   {
     id: 'K6', name: 'State St N → S across F#006 (600 m trip)', expect: 'clear',
-    why: 'Keaton field report 2026-10-21: a 600 m hop past F#006 served a 2.6x loop. Measured: every crossing within 285 m of the reader is camera-blocked or dead-ends, so the loop is geometry-forced, not routing slop. This corridor locks that in: clear, near-optimal, and disclosed on the card.',
+    why: 'field report 2026-10-21: a 600 m hop past F#006 served a 2.6x loop. Measured: every crossing within 285 m of the reader is camera-blocked or dead-ends, so the loop is geometry-forced, not routing slop. This corridor locks that in: clear, near-optimal, and disclosed on the card.',
     from: [-111.827125, 40.3918], to: [-111.827125, 40.3865],
   },
   {
     id: 'K5', name: 'AF → Park City', expect: 'best-effort',
-    why: 'Keaton report #4 (detour quality): canyon corridors cannot always clear within budget — must say so, not over-detour silently',
+    why: 'field report #4 (detour quality): canyon corridors cannot always clear within budget — must say so, not over-detour silently',
     from: [-111.7965, 40.3769], to: [-111.498, 40.6461],
   },
 ];
@@ -154,7 +154,7 @@ const corridors = [
 // >= 75 m. No endpoint tolerance: an exempted final approach is exactly where
 // a lot-entrance reader sat while the card said "Clearest" (2026-10-20).
 const STRICT_FLOOR_M = 75;
-// Detour-quality oracle (Keaton directive 2026-10-21): "Clearest" is allowed to
+// Detour-quality oracle (owner directive 2026-10-21): "Clearest" is allowed to
 // be slower than Fastest, but it must not be slower than it has to be. Dijkstra
 // over the same graph, same hard camera floor, minimising LENGTH, gives the
 // shortest camera-clear path that exists. Comparing the served Clearest against
