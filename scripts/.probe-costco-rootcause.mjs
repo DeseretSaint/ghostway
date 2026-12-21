@@ -1,4 +1,4 @@
-// Root-cause probe: PG -> Costco Lehi (Keaton's reported camera-route bug).
+// Root-cause probe: PG -> Costco Lehi (the owner's reported camera-route bug).
 // Proves whether the camera-free (>=30m strict-floor) route is SHORTER in
 // distance but rejected by the time-only detour budget.
 //
