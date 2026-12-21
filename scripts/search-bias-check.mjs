@@ -31,7 +31,7 @@ await p.goto('http://localhost:4173/', { waitUntil: 'load', timeout: 60000 });
 await p.waitForFunction('window.__gw !== undefined', { timeout: 45000 });
 await wait(1500);
 
-// Set GPS location first (like Keaton did — "My location" as start).
+// Set GPS location first (like the owner did — "My location" as start).
 await p.click('#fromLocateBtn');
 await wait(1200);
 
