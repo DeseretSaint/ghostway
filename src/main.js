@@ -79,7 +79,7 @@ async function init() {
   app._flockOn = localStorage.getItem('gw-flock-layer') !== '0';
   app.map.setFlockVisible(!!app._flockOn);
   // The complete camera database loads once at startup — the route badge is
-  // never blinder than the map (Keaton field report 2026-09-27).
+  // never blinder than the map (field report 2026-09-27).
   app.cameras.ensureCorpus().catch(() => {});
   // Android shell: silently offer a newer build in-app when one ships.
   if (window.AABridge) setTimeout(() => checkForUpdates(false), 4000);
@@ -498,14 +498,14 @@ function wireApp() {
   });
   // Layers sheet — one labelled place for the map layers (Google/Apple
   // parity). Replaces the bare camera/Flock chips whose purpose read as
-  // unclear (Keaton field report 2026-09-26).
+  // unclear (field report 2026-09-26).
   const layersSheet = $('#layersSheet');
   const layersBtn = $('#layersBtn');
   // The chip is a disclosure toggle, not a layer-state lamp: its pressed
   // visual tracks whether the sheet is OPEN (aria-expanded). Layer state has
   // its own honest indicator inside the sheet (the row checkboxes and the
   // layer visibility itself). Keying the class to layer state is what made
-  // the chip light up and never go back out (Keaton field report 2026-10-21).
+  // the chip light up and never go back out (field report 2026-10-21).
   const syncLayersUi = () => {
     $('#lyrCameras').checked = !!app._camLayerOn;
     $('#lyrFlock').checked = !!app._flockOn;
@@ -691,7 +691,7 @@ function onLocationFix(coords) {
     app.state.from.coords = coords;
     if (!app.state.navigating && moved > 40) maybeAutoRoute();
   }
-  // Live ETA without active navigation (Keaton report 2026-08-27): after a
+  // Live ETA without active navigation (field report 2026-08-27): after a
   // route exists, keep the distance/ETA readout current as the user drives —
   // without forcing a re-route. Throttled: only recompute after ≥100 m of
   // movement AND ≥30 s since the last update.
@@ -976,7 +976,7 @@ async function nationalClosures(fromC, toC) {
 
 function pickOptionForMode(options) {
   // Honor the user's selected mode — the picker at search time IS the choice,
-  // and the route card shows that mode's route (Keaton: "why choose a setting
+  // and the route card shows that mode's route (the owner: "why choose a setting
   // if I scroll to choose the setting again?"). No cross-mode scoring.
   const byMode = { strict: 'strict', moderate: 'moderate', off: 'off' }[app.state.mode] || 'moderate';
   const i = options.findIndex((o) => o.mode === byMode);
