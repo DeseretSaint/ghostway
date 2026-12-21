@@ -5,7 +5,7 @@ import { tileCameras } from './camera-tiles.js';
 // Camera data hub for routing: the pool is the UNION of every source the map
 // can show — DeFlock live tiles (the map's own source), Overpass/OSM, the
 // bundled snapshot, and any loaded Flock research road devices. The badge must
-// never be blinder than the map (Keaton field report 2026-09-26/27: "it claims
+// never be blinder than the map (field report 2026-09-26/27: "it claims
 // camera data unavailable despite routing past a camera the map admits is
 // there").
 //
@@ -171,7 +171,7 @@ export class CameraStore {
   // Load the complete local camera corpus (all-cameras.json.gz: every DeFlock
   // point + every Flock research device). Downloaded ONCE at startup — after
   // that the counter reads LOCAL data and can never be blinder than the map,
-  // no fetch failing at the moment of truth (Keaton field report 2026-09-27).
+  // no fetch failing at the moment of truth (field report 2026-09-27).
   async ensureCorpus() {
     // Promise-memo: a bare `[]` sentinel is truthy and would hand empty results
     // to every caller while the fetch is still in flight.
